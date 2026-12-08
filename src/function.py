@@ -11,9 +11,9 @@ def send_to_db(table: str, text: str) -> bool:
                 INSERT INTO
                     {table} (comments)
                 VALUES
-                    ('{text}')
+                    (:text)
             """
-            cursor.execute(sql)
+            cursor.execute(sql, {"text": text})
             con.commit()
             return True
 
