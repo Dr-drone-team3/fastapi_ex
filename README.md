@@ -15,11 +15,8 @@ pip install -e .
 fastapi dev src/main.py
 ```
 
-- Docker OracleDB Setup
-`ORACLE_PASSWORD` <br>
-`APP_USER` <br>
-`APP_USER_PASSWORD` <br>
-항목 입력 <br>
+- Docker OracleDB Setup<br>
+`ORACLE_PASSWORD`, `APP_USER`, `APP_USER_PASSWORD` 항목 입력<br>
 1521 포트를 이미 점유시 1521 대신 1522 포트 입력 ex) 1522:1521
 ```
 docker run -d --name oracle -p 1521:1521 -e ORACLE_PASSWORD=관리자_비밀번호 -e APP_USER=사용자_이름 -e APP_USER_PASSWORD=사용자_비밀번호 gvenzl/oracle-free:slim
