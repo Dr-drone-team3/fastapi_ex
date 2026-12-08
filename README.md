@@ -24,9 +24,8 @@ fastapi dev src/main.py
 docker run -d --name oracle -p 1521:1521 -e ORACLE_PASSWORD=관리자_비밀번호 -e APP_USER=사용자_이름 -e APP_USER_PASSWORD=사용자_비밀번호 gvenzl/oracle-free:slim
 ```
 
-
-- Creating SQL User
-```sql
+<details>
+<summary>Creating SQL User</summary>
 CREATE user scott IDENTIFIED BY 1234 account unlock
 ;
 
@@ -47,7 +46,7 @@ CREATE trigger,
 CREATE MATERIALIZED VIEW TO scott,
 CREATE session TO scott
 ;
-```
+</details>
 
 - Creating Table
 ```sql
