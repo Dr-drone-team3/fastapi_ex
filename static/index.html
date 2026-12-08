@@ -1,8 +1,44 @@
 <!DOCTYPE html>
-    <head>
-        <title>fastapi_ex</title>
-    </head>
-    <body>
-        <h1>Hello, World!</h1>
-    </body>
+
+<head>
+    <title>fastapi_ex</title>
+</head>
+
+<body>
+    <h3>Hello, World!</h3>
+
+    <input type="text" id="msgInput" placeholder="메시지를 입력하세요">
+    <button id="sendBtn">전송</button>
+
+    <p id="result"></p>
+
+    <script>
+        const input = document.getElementById("msgInput");
+        const result = document.getElementById("result");
+
+        async function sendMessage() {
+            const text = input.value.trim();
+            if (!text) {
+                result.textContent = "내용을 입력하세요.";
+                return;
+            }
+            try {
+                const res = await fetch("/api/sendMessage", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: text }),
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                result.textContent = data.reply;
+                input.value = "";
+            } catch (err) {
+                result.textContent = "통신 오류: " + err.message;
+            }
+        }
+
+        document.getElementById("sendBtn").addEventListener("click", sendMessage);
+    </script>
+</body>
+
 </html>
