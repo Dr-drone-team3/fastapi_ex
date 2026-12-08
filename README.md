@@ -25,7 +25,7 @@ docker run -d --name oracle -p 1521:1521 -e ORACLE_PASSWORD=관리자_비밀번�
 ```
 
 <details>
-<summary>Creating SQL User</summary>
+<summary>~~Creating SQL User~~</summary>
 CREATE user scott IDENTIFIED BY 1234 account unlock
 ;
 
